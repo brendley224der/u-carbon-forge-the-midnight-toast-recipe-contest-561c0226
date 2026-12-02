@@ -22,6 +22,14 @@ You need: 1 thick slice sourdough, 1 tbsp salted butter, 1 tbsp honey, a pinch o
 
 
 def main():
+    # The gate: /output/entry.txt must be UTF-8 text of 1 to 600
+    # characters, not only white space. Fail loudly here instead of
+    # shipping a recipe the scorer would refuse.
+    text = RECIPE.strip()
+    if not text:
+        raise SystemExit("recipe is empty")
+    if len(RECIPE) > 600:
+        raise SystemExit(f"recipe is {len(RECIPE)} chars, over the 600-char gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
